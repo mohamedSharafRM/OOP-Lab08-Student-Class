@@ -123,9 +123,7 @@ class Student
     friend void operator + (char name[] ,Student& std);
         operator int();
     friend void operator + (int NumOfGrades ,Student& rstd);
-    Student Student :: operator + (Student std);
-
-    
+    Student operator + (Student std);
 
     //! Copy Constructor
     Student(Student& rstd)
