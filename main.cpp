@@ -120,7 +120,7 @@ class Student
     Student& operator = (Student& rstd);
     int operator == (Student std);
         operator char*();
-
+    friend void operator + (char name[] ,Student& std);
     
 
     //! Copy Constructor
@@ -188,6 +188,14 @@ int main()
     // float grades1[] = {80, 70, 90};
     // Student s1(1 , "mohamed" , 3 , grades1);
     // cout << "Student Name: " << (char*) s1 << endl; 
+
+    //? Q4) “Ahmed”  + S3 can add this to the student name
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
+    // toString(s1);
+
+    // " sharaf" + s1;
+    // toString(s1);
 
     return 0;
 }
@@ -311,4 +319,18 @@ int Student :: operator == (Student std)
 Student :: operator char*()
 {
     return this -> Name;
+}
+
+//? Q4) “Ahmed”  + S3 can add this to the student name
+void operator + (char name[] ,Student& rstd)
+{
+    char* oldName = rstd.Name;
+
+    rstd.Name = new char[strlen(name) + strlen(oldName) + 1];
+    strcpy(rstd.Name , oldName);
+
+    strcat(rstd.Name , name);
+
+    delete oldName;
+
 }
