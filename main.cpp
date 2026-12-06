@@ -122,6 +122,7 @@ class Student
         operator char*();
     friend void operator + (char name[] ,Student& std);
         operator int();
+    friend void operator + (int NumOfGrades ,Student& rstd);
     
 
     //! Copy Constructor
@@ -203,6 +204,16 @@ int main()
     // float grades1[] = {80, 70, 90};
     // Student s1(1 , "mohamed" , 3 , grades1);
     // cout << "Student ID: " << (int) s1 << endl; 
+
+
+    //? Q6) Increase the number of grades use   int + S5
+    // float grades6[] = {80, 70, 90};
+    // Student s6(1 , "mohamed" , 3 , grades6);
+    // toString(s6);
+
+    // 2 + s6;
+
+    // toString(s6);
 
 
     return 0;
@@ -346,4 +357,27 @@ void operator + (char name[] ,Student& rstd)
 Student :: operator int()
 {
     return this -> Id;
+}
+
+//? Q6) Increase the number of grades use   int + S5
+void operator + (int NumOfGrades ,Student& rstd)
+{
+    int oldNumofGrades = rstd.NumOfGrades;
+    int newNumOfGrades = oldNumofGrades + NumOfGrades;
+
+    float* newGrades = new float[newNumOfGrades];
+    for(int i = 0; i < oldNumofGrades; i++)
+    {
+        newGrades[i] = rstd.Grades[i];
+    }
+
+    for(int i = oldNumofGrades; i < newNumOfGrades; i++)
+    {
+        cout << "Grade for Subject" << (i+1) << ": ";
+        cin >> newGrades[i];
+    }
+
+    delete rstd.Grades;
+    rstd.NumOfGrades = newNumOfGrades;
+    rstd.Grades = newGrades;
 }
