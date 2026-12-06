@@ -126,6 +126,7 @@ class Student
     Student operator + (Student std);
     Student operator + (const char name[]);
     Student operator ++ ();
+    Student operator + (int NumOfGrades);
 
     //! Copy Constructor
     Student(Student& rstd)
@@ -242,6 +243,13 @@ int main()
     // Student s1(1 , "mohamed" , 3 , grades1);
     // toString(s1);
     // ++s1;
+    // toString(s1);
+
+    //? Q11) Increase the number of grades use S5 + int
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
+    // toString(s1);
+    // s1 + 2;
     // toString(s1);
 
     return 0;
@@ -449,6 +457,31 @@ Student Student :: operator ++ (){
 
     cout << "Grade for Subject" << (newNumOfGrades) << ": ";
     cin >> newGrades[newNumOfGrades - 1];
+
+    delete this -> Grades;
+    this -> NumOfGrades = newNumOfGrades;
+    this -> Grades = newGrades;
+
+    return *this;
+}
+
+//? Q11) Increase the number of grades use S5 + int
+Student Student :: operator + (int NumOfGrades)
+{
+    int oldNumofGrades = this -> NumOfGrades;
+    int newNumOfGrades = oldNumofGrades + NumOfGrades;
+
+    float* newGrades = new float[newNumOfGrades];
+    for(int i = 0; i < oldNumofGrades; i++)
+    {
+        newGrades[i] = this -> Grades[i];
+    }
+
+    for(int i = oldNumofGrades; i < newNumOfGrades; i++)
+    {
+        cout << "Grade for Subject" << (i+1) << ": ";
+        cin >> newGrades[i];
+    }
 
     delete this -> Grades;
     this -> NumOfGrades = newNumOfGrades;
