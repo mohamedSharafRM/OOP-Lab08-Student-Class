@@ -173,34 +173,48 @@ int main()
 Student FillStudent()
 {
     Student std;
-    int Id;
-    char Name[100];
-    int NumOfGrades;
+    int Id , size; 
     float* Grades;
-    
-    cout << "Enter Student ID: ";
+    char Name[100];
+
+    cout << endl;
+    cout << "========================================" << endl;
+    cout << "Get Student Information" << endl;
+    cout << "========================================" << endl;
+    cout << endl;
+
+
+    cout << "Student ID: ";
     cin >> Id;
-    
-    cout << "Enter Student Name: ";
+
+    cout << "Student Name: ";
     cin >> Name;
 
-    cout << "Enter Number of Grades: ";
-    cin >> NumOfGrades;
+    cout << endl;
 
-    Grades = new float[NumOfGrades];
-    
-    for(int i = 0; i < NumOfGrades; i++)
+    cout << "--- Student Grades in Subjects ---" << endl;
+    cout << "Enter number of subjects: ";
+    cin >> size;
+
+    Grades = new float[size];
+    if(Grades)
     {
-        cout << "Grade " << (i + 1) << ": ";
-        cin >> Grades[i];
+        for(int i = 0; i < size; i++)
+        {
+            cout << "Grade for Subject" << (i+1) << ": ";
+            cin >> Grades[i];
+        }
+
+        delete Grades;
     }
+
+    
 
     std.SetId(Id);
     std.SetName(Name);
-    std.SetNumOfGrades(NumOfGrades);
+    std.SetNumOfGrades(size);
     std.SetGrades(Grades);
 
-    // Student std(Id , Name , Grades);
 
     return std;
 }
@@ -208,13 +222,19 @@ Student FillStudent()
 
 void toString(Student std)
 {
-    cout << "Student ID: " << std.GetId() << endl;
-    cout << "Student Name: " << std.GetName() << endl;
-    cout << "Student Grades" << endl;
-    float* grades = std.GetGrades();
+    cout << endl;
+    cout << "========================================" << endl;
+    cout << "   Student Details" << endl;
+    cout << "========================================" << endl;
+    cout << "ID         : " << std.GetId() << endl;
+    cout << "Name       : " << std.GetName() << endl;
+    cout << endl;
+    cout << "--- Grades ---" << endl;
+
     for(int i = 0; i < std.GetNumOfGrades(); i++)
     {
-        cout << "Grade " << (i + 1) << ": " << grades[i] << endl;
+        cout << "Grade for Subject" << (i + 1) << ": " << std.GetGrades()[i] << endl;
     }
+
     cout << endl;
 }
