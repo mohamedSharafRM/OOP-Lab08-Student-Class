@@ -119,6 +119,7 @@ class Student
     //! Operator Overloading Prototype
     Student& operator = (Student& rstd);
     int operator == (Student std);
+        operator char*();
 
     
 
@@ -182,6 +183,11 @@ int main()
     // {
     //     cout << "s1 and s3 are not equal" << endl;
     // }
+
+    //? Q3) Print the name of Student   use : (Char *) S4    
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
+    // cout << "Student Name: " << (char*) s1 << endl; 
 
     return 0;
 }
@@ -299,4 +305,10 @@ int Student :: operator == (Student std)
         }
     }
     return result;
+}
+
+//? Q3) Print the name of Student   use : (Char *) S4
+Student :: operator char*()
+{
+    return this -> Name;
 }
