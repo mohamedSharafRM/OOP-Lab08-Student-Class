@@ -146,23 +146,7 @@ void toString(Student std);
 
 int main()
 {
-    // testing 
-    // Student std1;
-    // toString(std1);
-
-    // Student std2(1);
-    // toString(std2);
-
-    // Student std3(2, "John");
-    // toString(std3);
-
-    // float grades[3] = {90.5 , 85.0 , 92.0};
-    // Student std4(3 , "ali" , grades);
-    // toString(std4);
-
-    // ** testing after dynamic allocation
-    Student std5(5 , "ali" , 3);
-    toString(std5);
+    
 
 
     return 0;
