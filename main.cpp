@@ -116,6 +116,27 @@ class Student
         return this -> Grades;
     }
 
+    //! Operator Overloading
+    Student& operator = (Student& rstd)
+    {
+        this -> Id = rstd.Id;
+
+        delete this -> Name;
+        Name = new char[strlen(rstd.Name) + 1];
+        strcpy(this -> Name , rstd.Name);
+
+        this -> NumOfGrades = rstd.NumOfGrades;
+        delete this -> Grades;
+        Grades = new float[this -> NumOfGrades];
+        for(int i = 0; i < this -> NumOfGrades; i++)
+        {
+            this -> Grades[i] = rstd.Grades[i]; 
+        }
+
+        return *this;
+        // or return rstd
+    } 
+
     //! Copy Constructor
     Student(Student& rstd)
     {
@@ -146,7 +167,19 @@ void toString(Student std);
 
 int main()
 {
-    
+    //? Q1) Assign Student object to another  
+    // float grades1[] = {80, 70, 90};
+    // float grades2[] = {100, 82.6, 78.5, 72.5, 98.5};
+    // Student s1(1 , "mohamed" , 3 , grades1); 
+    // Student s2(3 , "ali" , 5 , grades2);
+
+    // cout << "----- Before Assign s2 to s1 -----" << endl;
+    // toString(s1);
+
+
+    // s1 = s2;
+    // cout << "----- After Assign s2 to s1 -----" << endl;
+    // toString(s1);
 
 
     return 0;
