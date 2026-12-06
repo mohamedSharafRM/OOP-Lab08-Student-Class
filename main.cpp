@@ -200,9 +200,9 @@ int main()
 
 
     //? Q5) Print the id of student only (int ) S4
-    float grades1[] = {80, 70, 90};
-    Student s1(1 , "mohamed" , 3 , grades1);
-    cout << "Student ID: " << (int) s1 << endl; 
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
+    // cout << "Student ID: " << (int) s1 << endl; 
 
 
     return 0;
