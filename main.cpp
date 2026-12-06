@@ -228,15 +228,15 @@ int main()
     // toString(s1);
 
     //? Q8) Add the full name to student  use S3 +char
-    float grades1[] = {80, 70, 90};
-    Student s1(1 , "mohamed" , 3 , grades1);
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
 
-    toString(s1);
+    // toString(s1);
 
-    s1 + " sharaf";
-    toString(s1);
+    // s1 + " sharaf";
+    // toString(s1);
 
-    return 0;
+    // return 0;
 }
 
 
