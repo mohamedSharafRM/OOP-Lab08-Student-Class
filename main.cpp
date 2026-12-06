@@ -218,15 +218,15 @@ int main()
     // toString(s6);
 
     //? Q7) Concatenate the student name only   use   S1+ S2
-    float grades1[] = {80, 70, 90};
-    Student s1(1 , "mohamed" , 3 , grades1);
-    float grades2[] = {80, 70, 90 , 80 , 50 , 92.5};
-    Student s2(1 , "sharaf" , 3 , grades2);
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
+    // float grades2[] = {80, 70, 90 , 80 , 50 , 92.5};
+    // Student s2(1 , "sharaf" , 3 , grades2);
 
-    toString(s1);
+    // toString(s1);
     
-    s1 + s2;
-    toString(s1);
+    // s1 + s2;
+    // toString(s1);
     
 
     return 0;
