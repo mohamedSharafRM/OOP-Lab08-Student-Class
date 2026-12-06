@@ -238,11 +238,11 @@ int main()
     // toString(s1);
 
     //? Q9) Use ++ S4   to increase the number of grades for this student object
-    float grades1[] = {80, 70, 90};
-    Student s1(1 , "mohamed" , 3 , grades1);
-    toString(s1);
-    ++s1;
-    toString(s1);
+    // float grades1[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1);
+    // toString(s1);
+    // ++s1;
+    // toString(s1);
 
     return 0;
 }
