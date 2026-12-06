@@ -124,6 +124,7 @@ class Student
         operator int();
     friend void operator + (int NumOfGrades ,Student& rstd);
     Student operator + (Student std);
+    Student operator + (const char name[]);
 
     //! Copy Constructor
     Student(Student& rstd)
@@ -225,7 +226,15 @@ int main()
     
     // s1 + s2;
     // toString(s1);
-    
+
+    //? Q8) Add the full name to student  use S3 +char
+    float grades1[] = {80, 70, 90};
+    Student s1(1 , "mohamed" , 3 , grades1);
+
+    toString(s1);
+
+    s1 + " sharaf";
+    toString(s1);
 
     return 0;
 }
@@ -400,6 +409,20 @@ Student Student :: operator + (Student std){
     this -> Name = new char[strlen(std.Name) + strlen(oldName) + 1];
     strcpy(this -> Name , oldName);
     strcat(this -> Name , std.Name);
+
+    delete oldName;
+    return *this;
+}
+
+//? Q8) Add the full name to student  use S3 +char  not same as no. 4
+Student Student :: operator + (const char name[])
+{
+    char* oldName = this -> Name;
+
+    this -> Name = new char[strlen(oldName) + strlen(name) + 1];
+    
+    strcpy(this -> Name , oldName);
+    strcat(this -> Name , name);
 
     delete oldName;
     return *this;
