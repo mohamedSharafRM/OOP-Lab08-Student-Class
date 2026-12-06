@@ -118,6 +118,8 @@ class Student
 
     //! Operator Overloading Prototype
     Student& operator = (Student& rstd);
+    int operator == (Student std);
+
     
 
     //! Copy Constructor
@@ -164,6 +166,22 @@ int main()
     // cout << "----- After Assign s2 to s1 -----" << endl;
     // toString(s1);
 
+    //? Q2) Check if the 2 objects has the same values  such as  S2 == S1 
+    // float grades1[] = {80, 70, 90};
+    // float grades2[] = {100, 82.6, 78.5, 72.5, 98.5};
+    // float grades3[] = {80, 70, 90};
+    // Student s1(1 , "mohamed" , 3 , grades1); 
+    // Student s2(3 , "ali" , 5 , grades2);
+    // Student s3(1 , "mohamed" , 3 , grades3);
+
+    // if(s1 == s3)
+    // {
+    //     cout << "s1 and s3 are equal" << endl;
+    // }
+    // else
+    // {
+    //     cout << "s1 and s3 are not equal" << endl;
+    // }
 
     return 0;
 }
@@ -259,3 +277,26 @@ Student& Student::operator = (Student& rstd)
         return *this;
         // or return rstd
     } 
+
+    //? Q2) Check if the 2 objects has the same values  such as  S2 == S1 
+int Student :: operator == (Student std)
+{
+    int result = 0;
+
+    if(this -> Id == std.Id && strcmp(this -> Name , std.Name) == 0 && this -> NumOfGrades == std.NumOfGrades)
+    {
+        for(int i = 0; i < this -> NumOfGrades; i++)
+        {
+            if(this -> Grades[i] == std.Grades[i])
+            {
+                result = 1;
+            }
+            else
+            {
+                result = 0;
+                break;
+            }
+        }
+    }
+    return result;
+}
