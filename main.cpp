@@ -125,6 +125,7 @@ class Student
     friend void operator + (int NumOfGrades ,Student& rstd);
     Student operator + (Student std);
     Student operator + (const char name[]);
+    Student operator ++ ();
 
     //! Copy Constructor
     Student(Student& rstd)
@@ -236,7 +237,14 @@ int main()
     // s1 + " sharaf";
     // toString(s1);
 
-    // return 0;
+    //? Q9) Use ++ S4   to increase the number of grades for this student object
+    float grades1[] = {80, 70, 90};
+    Student s1(1 , "mohamed" , 3 , grades1);
+    toString(s1);
+    ++s1;
+    toString(s1);
+
+    return 0;
 }
 
 
@@ -426,5 +434,25 @@ Student Student :: operator + (const char name[])
     strcat(this -> Name , name);
 
     delete oldName;
+    return *this;
+}
+
+//? Q9) Use ++ S4   to increase the number of grades for this student object
+Student Student :: operator ++ (){
+    int newNumOfGrades = this -> NumOfGrades + 1;
+    float* newGrades = new float[newNumOfGrades];
+
+    for(int i = 0; i < this -> NumOfGrades; i++)
+    {
+        newGrades[i] = this -> Grades[i];
+    }
+
+    cout << "Grade for Subject" << (newNumOfGrades) << ": ";
+    cin >> newGrades[newNumOfGrades - 1];
+
+    delete this -> Grades;
+    this -> NumOfGrades = newNumOfGrades;
+    this -> Grades = newGrades;
+
     return *this;
 }
