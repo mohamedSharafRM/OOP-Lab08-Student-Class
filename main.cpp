@@ -415,6 +415,7 @@ Student Student :: operator + (Student std){
 }
 
 //? Q8) Add the full name to student  use S3 +char  not same as no. 4
+//adding const to avoid ambiguity
 Student Student :: operator + (const char name[])
 {
     char* oldName = this -> Name;
