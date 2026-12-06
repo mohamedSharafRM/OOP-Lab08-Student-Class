@@ -116,26 +116,9 @@ class Student
         return this -> Grades;
     }
 
-    //! Operator Overloading
-    Student& operator = (Student& rstd)
-    {
-        this -> Id = rstd.Id;
-
-        delete this -> Name;
-        Name = new char[strlen(rstd.Name) + 1];
-        strcpy(this -> Name , rstd.Name);
-
-        this -> NumOfGrades = rstd.NumOfGrades;
-        delete this -> Grades;
-        Grades = new float[this -> NumOfGrades];
-        for(int i = 0; i < this -> NumOfGrades; i++)
-        {
-            this -> Grades[i] = rstd.Grades[i]; 
-        }
-
-        return *this;
-        // or return rstd
-    } 
+    //! Operator Overloading Prototype
+    Student& operator = (Student& rstd);
+    
 
     //! Copy Constructor
     Student(Student& rstd)
@@ -255,3 +238,24 @@ void toString(Student std)
 
     cout << endl;
 }
+
+//! Operator Overloading Implementation
+Student& Student::operator = (Student& rstd)
+{
+        this -> Id = rstd.Id;
+
+        delete this -> Name;
+        Name = new char[strlen(rstd.Name) + 1];
+        strcpy(this -> Name , rstd.Name);
+
+        this -> NumOfGrades = rstd.NumOfGrades;
+        delete this -> Grades;
+        Grades = new float[this -> NumOfGrades];
+        for(int i = 0; i < this -> NumOfGrades; i++)
+        {
+            this -> Grades[i] = rstd.Grades[i]; 
+        }
+
+        return *this;
+        // or return rstd
+    } 
