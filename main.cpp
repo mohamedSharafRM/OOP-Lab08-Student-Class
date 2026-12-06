@@ -123,6 +123,8 @@ class Student
     friend void operator + (char name[] ,Student& std);
         operator int();
     friend void operator + (int NumOfGrades ,Student& rstd);
+    Student Student :: operator + (Student std);
+
     
 
     //! Copy Constructor
@@ -215,6 +217,17 @@ int main()
 
     // toString(s6);
 
+    //? Q7) Concatenate the student name only   use   S1+ S2
+    float grades1[] = {80, 70, 90};
+    Student s1(1 , "mohamed" , 3 , grades1);
+    float grades2[] = {80, 70, 90 , 80 , 50 , 92.5};
+    Student s2(1 , "sharaf" , 3 , grades2);
+
+    toString(s1);
+    
+    s1 + s2;
+    toString(s1);
+    
 
     return 0;
 }
@@ -380,4 +393,16 @@ void operator + (int NumOfGrades ,Student& rstd)
     delete rstd.Grades;
     rstd.NumOfGrades = newNumOfGrades;
     rstd.Grades = newGrades;
+}
+
+//? Q7) Concatenate the student name only   use   S1+ S2
+Student Student :: operator + (Student std){
+    char* oldName = this -> Name;
+
+    this -> Name = new char[strlen(std.Name) + strlen(oldName) + 1];
+    strcpy(this -> Name , oldName);
+    strcat(this -> Name , std.Name);
+
+    delete oldName;
+    return *this;
 }
