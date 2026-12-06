@@ -121,6 +121,7 @@ class Student
     int operator == (Student std);
         operator char*();
     friend void operator + (char name[] ,Student& std);
+        operator int();
     
 
     //! Copy Constructor
@@ -196,6 +197,13 @@ int main()
 
     // " sharaf" + s1;
     // toString(s1);
+
+
+    //? Q5) Print the id of student only (int ) S4
+    float grades1[] = {80, 70, 90};
+    Student s1(1 , "mohamed" , 3 , grades1);
+    cout << "Student ID: " << (int) s1 << endl; 
+
 
     return 0;
 }
@@ -333,4 +341,9 @@ void operator + (char name[] ,Student& rstd)
 
     delete oldName;
 
+}
+
+Student :: operator int()
+{
+    return this -> Id;
 }
